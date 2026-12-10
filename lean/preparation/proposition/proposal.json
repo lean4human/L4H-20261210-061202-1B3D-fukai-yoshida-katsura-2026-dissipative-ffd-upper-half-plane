@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph with real vertex couplings $b_j$.",
+      "id": "finite-graph-real-couplings",
+      "lean_fragment": "∀ n (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (K : Finset (Fin n)) (b : Fin n → ℝ) (γ : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $U\\subseteq V(G)$, define the weighted independence polynomial of the induced subgraph by\n$$\nP_{G[U]}(x)=\\sum_{\\substack{S\\subseteq U\\\\S\\text{ independent in }G}}(-x)^{|S|}\\prod_{j\\in S}b_j^2 .\n$$",
+      "id": "weighted-independent-set-sum",
+      "lean_fragment": "U.powerset.filter fun S => G.IsIndepSet (S : Set α)\n\n/-- Eq. (7) for the subgraph induced by U. -/\nnoncomputable def DissipativeRootTarget.P {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (U : Finset α) (b : α → ℝ) : ℝ[X] :=\n  ∑ S ∈ DissipativeRootTarget.configurations G U, ∏ j ∈ S, -(C (b j ^ 2)) * X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Claw-free means that there is no induced $K_{1,3}$.",
+      "id": "claw-free",
+      "lean_fragment": "∀ v a b c : α, a ≠ b → a ≠ c → b ≠ c →\n    G.Adj v a → G.Adj v b → G.Adj v c →\n    ¬ G.Adj a b → ¬ G.Adj a c → ¬ G.Adj b c → False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An even hole is an induced cycle of even length at least four.",
+      "id": "even-hole-free",
+      "lean_fragment": "∀ m : ℕ, 4 ≤ m → Even m → ∀ f : Fin m → α, Function.Injective f →\n    ¬ (∀ i j : Fin m, G.Adj (f i) (f j) ↔\n      ((i.val + 1) % m = j.val ∨ (j.val + 1) % m = i.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Simpliciality means $K_s$ is a clique and $N_G[j]\\setminus K_s$ is a clique for every $j\\in K_s$, with $N_G[j]$ the closed neighborhood.",
+      "id": "simplicial-clique",
+      "lean_fragment": "G.IsClique (K : Set α) ∧\n    ∀ j ∈ K, G.IsClique ((insert j (G.neighborFinset j) \\ K : Finset α) : Set α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P_G=P_{G[V(G)]}$ and $G\\setminus K_s=G[V(G)\\setminus K_s]$. For a simplicial clique $K_s$ and a dissipation rate $\\gamma>0$, put\n$$\n\\widetilde P_G^+(u)=P_G(u^2)+i\\gamma u\\,P_{G\\setminus K_s}(u^2).\n$$",
+      "id": "deletion-and-plus-polynomial",
+      "lean_fragment": "((DissipativeRootTarget.P G Finset.univ b).map Complex.ofRealHom).comp (X ^ 2) +\n    C (Complex.I * (γ : ℂ)) * X *\n      (((DissipativeRootTarget.P G (Finset.univ \\ K) b).map Complex.ofRealHom).comp (X ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a dissipation rate $\\gamma>0$",
+      "id": "positive-dissipation",
+      "lean_fragment": "DissipativeRootTarget.Simplicial G K → 0 < γ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The common-zero exclusion ranges over all $x\\in\\mathbb C$.",
+      "id": "common-complex-zero-exclusion",
+      "lean_fragment": "(∀ x : ℂ, ¬ ((DissipativeRootTarget.P G Finset.univ b).aeval x = 0 ∧\n      (DissipativeRootTarget.P G (Finset.univ \\ K) b).aeval x = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every $u\\in\\mathbb C$ satisfying $\\widetilde P_G^+(u)=0$ lie in the open upper half-plane $\\operatorname{Im}u>0$?",
+      "id": "strict-upper-half-plane",
+      "lean_fragment": "∀ u : ℂ, (DissipativeRootTarget.Pplus G K b γ).eval u = 0 → 0 < u.im",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01b3ad0616afdaaa6bc83f9f3344b1843cfb94b4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Mathlib target expresses the weighted independent-set sum and the strict upper half-plane assertion for the plus polynomial over arbitrary finite ECF graphs under the paper’s common-root exclusion.",
+      "credit": "Kohei Fukai, Hironobu Yoshida and Hosho Katsura stated the expectation in arXiv:2603.22163v1. The pinned TrureTuring declaration result supplies the Lean proof of the same root-sign assertion.",
+      "motivation": "The strict root sign in the dissipative free-fermion construction determines the sign of the imaginary parts of the reciprocal single-particle energies.",
+      "statement": "Let $G$ be a finite simple graph with real vertex couplings $b_j$. For $U\\subseteq V(G)$, define the weighted independence polynomial of the induced subgraph by\n$$\nP_{G[U]}(x)=\\sum_{\\substack{S\\subseteq U\\\\S\\text{ independent in }G}}(-x)^{|S|}\\prod_{j\\in S}b_j^2 .\n$$\nWrite $P_G=P_{G[V(G)]}$ and $G\\setminus K_s=G[V(G)\\setminus K_s]$. For a simplicial clique $K_s$ and a dissipation rate $\\gamma>0$, put\n$$\n\\widetilde P_G^+(u)=P_G(u^2)+i\\gamma u\\,P_{G\\setminus K_s}(u^2).\n$$\nSuppose $G$ is claw-free and even-hole-free and the two polynomials $P_G$ and $P_{G\\setminus K_s}$ have no common complex zero. Must every $u\\in\\mathbb C$ satisfying $\\widetilde P_G^+(u)=0$ lie in the open upper half-plane $\\operatorname{Im}u>0$?",
+      "title": "Fukai–Yoshida–Katsura upper half-plane question for dissipative independence polynomials"
+    },
+    "zh": {
+      "contribution": "冻结的 Mathlib 目标写出带权独立集和，并刻画任意有限无偶洞无爪图在单纯团、正耗散率和无共根假设下的加号多项式零点位置。",
+      "credit": "Kohei Fukai、Hironobu Yoshida 与 Hosho Katsura 在 arXiv:2603.22163v1 中提出该预期。固定提交中的 TrureTuring 声明 result 提供严格零点虚部断言的 Lean 证明。",
+      "motivation": "耗散自由费米子构造中的加号多项式若具有严格为正的零点虚部，其零点的倒数所给出的单粒子能量便具有严格为负的虚部。",
+      "statement": "设 $G$ 为有限简单图，每个顶点 $j$ 的耦合系数 $b_j$ 为实数。对 $U\\subseteq V(G)$，定义诱导子图的带权独立多项式\n$$\nP_{G[U]}(x)=\\sum_{\\substack{S\\subseteq U\\\\S\\text{ 为 }G\\text{ 的独立集}}}(-x)^{|S|}\\prod_{j\\in S}b_j^2 .\n$$\n记 $P_G=P_{G[V(G)]}$、$G\\setminus K_s=G[V(G)\\setminus K_s]$。对单纯团 $K_s$ 和耗散率 $\\gamma>0$，令\n$$\n\\widetilde P_G^+(u)=P_G(u^2)+i\\gamma u\\,P_{G\\setminus K_s}(u^2).\n$$\n若 $G$ 无爪且无偶洞，且 $P_G$ 和 $P_{G\\setminus K_s}$ 没有公共复零点，是否每个满足 $\\widetilde P_G^+(u)=0$ 的 $u\\in\\mathbb C$ 都位于开上半平面 $\\operatorname{Im}u>0$？",
+      "title": "Fukai、Yoshida 与 Katsura 关于耗散独立多项式零点的上半平面问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061202-1B3D-fukai-yoshida-katsura-2026-dissipative-ffd-upper-half-plane",
+  "review_scope": {
+    "boundary_cases": "The goal covers zero couplings and multiple roots. The constant term is 1, so u = 0 never triggers the implication. The strict sign excludes other real roots along with the lower half-plane.",
+    "correspondence": {
+      "conclusion": "For each complex u satisfying the plus-polynomial root equality, the imaginary part of u is strictly positive.",
+      "correspondence": "Relabel finite vertex sets as Fin n. The powerset filter and product in P realize Eq. (7), and Pplus implements Eq. (16) by mapping coefficients to ℂ and composing with X².",
+      "definitions": "The signed squared-coupling weights come from Eq. (7), the induced graph and ECF conditions from p. 2, and the simplicial-clique definition from p. 3 near Eq. (9) and Fig. 3.",
+      "hypotheses": "The graph is finite, simple and ECF, K is simplicial, the couplings are real, the rate is positive, and the two independence polynomials share no complex zero, as excluded after Eq. (26).",
+      "reviewer": "site-review-u6Ah61Auj_mzfpyKQ9W_KOlBRnsAV7GjmY2RK58yOjo",
+      "scope": "This is the root-sign expectation under the standing no-common-root exclusion. Footnote [80] separately asks about that exclusion for generic couplings. Paper applications use reciprocal roots and the Liouvillian spectrum.",
+      "source_statement": "arXiv:2603.22163v1, printed and PDF p. 4 after Eq. (17), asks for strictly positive imaginary parts of the roots just defined using the plus sign in Eq. (16)."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the graph predicates and independent-set polynomials directly. The proof candidate separately imports the pinned TrureTuring root-location declaration.",
+    "domains": "Finite simple graphs are represented by SimpleGraph (Fin n). Couplings and dissipation parameters are real. Both the proposed shared zero x and the dissipative root u range over ℂ.",
+    "nonvacuity": "For the one-vertex graph with unit coupling, the full singleton clique and γ = 1, the deletion polynomial is 1 and the plus polynomial 1 − u² + iu has roots (i ± √3)/2.",
+    "preparer": "site-publication-01b3ad0616afdaaa6bc83f9f3344b1843cfb94b4",
+    "reviewer": "site-review-u6Ah61Auj_mzfpyKQ9W_KOlBRnsAV7GjmY2RK58yOjo",
+    "source_sha256": "2252b3eca2f420cb9853943132d8329345deb2ee977c865a213740c168852c40",
+    "target_digest": "fb58165d467fa5ee183a37d5c51933a83be17860c6d1182c8fa6c17e04fb827c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kohei Fukai",
+      "Hironobu Yoshida",
+      "Hosho Katsura"
+    ],
+    "locator": "Printed and PDF p. 4, the paragraph after Eq. (17) beginning “Both”, with the plus polynomial in Eq. (16).",
+    "path": "README.md",
+    "prior_credit": "Fukai, Yoshida and Katsura stated the strict upper half-plane expectation in arXiv:2603.22163v1. The linked TrureTuring theorem proves it for every finite ECF graph with a simplicial clique, real couplings, positive dissipation and the paper’s standing common-root exclusion.",
+    "revision": "01b3ad0616afdaaa6bc83f9f3344b1843cfb94b4",
+    "sha256": "2252b3eca2f420cb9853943132d8329345deb2ee977c865a213740c168852c40"
+  },
+  "source_digest": "2252b3eca2f420cb9853943132d8329345deb2ee977c865a213740c168852c40",
+  "sources": {
+    "README.md": {
+      "sha256": "2252b3eca2f420cb9853943132d8329345deb2ee977c865a213740c168852c40"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Polynomial\n\n/-- No induced claw with three distinct, mutually nonadjacent leaves. -/\ndef DissipativeRootTarget.ClawFree {α : Type*} (G : SimpleGraph α) : Prop :=\n  ∀ v a b c : α, a ≠ b → a ≠ c → b ≠ c →\n    G.Adj v a → G.Adj v b → G.Adj v c →\n    ¬ G.Adj a b → ¬ G.Adj a c → ¬ G.Adj b c → False\n\n/-- No induced cycle of even length at least four. -/\ndef DissipativeRootTarget.EvenHoleFree {α : Type*} (G : SimpleGraph α) : Prop :=\n  ∀ m : ℕ, 4 ≤ m → Even m → ∀ f : Fin m → α, Function.Injective f →\n    ¬ (∀ i j : Fin m, G.Adj (f i) (f j) ↔\n      ((i.val + 1) % m = j.val ∨ (j.val + 1) % m = i.val))\n\n/-- A clique with the closed-neighborhood property on p. 3. -/\ndef DissipativeRootTarget.Simplicial {α : Type*} [Fintype α] [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (K : Finset α) : Prop :=\n  G.IsClique (K : Set α) ∧\n    ∀ j ∈ K, G.IsClique ((insert j (G.neighborFinset j) \\ K : Finset α) : Set α)\n\n/-- The independent subsets of the vertex set U. -/\ndef DissipativeRootTarget.configurations {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (U : Finset α) : Finset (Finset α) :=\n  U.powerset.filter fun S => G.IsIndepSet (S : Set α)\n\n/-- Eq. (7) for the subgraph induced by U. -/\nnoncomputable def DissipativeRootTarget.P {α : Type*} [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (U : Finset α) (b : α → ℝ) : ℝ[X] :=\n  ∑ S ∈ DissipativeRootTarget.configurations G U, ∏ j ∈ S, -(C (b j ^ 2)) * X\n\n/-- The plus polynomial of Eq. (16). -/\nnoncomputable def DissipativeRootTarget.Pplus {α : Type*} [Fintype α] [DecidableEq α]\n    (G : SimpleGraph α) [DecidableRel G.Adj] (K : Finset α) (b : α → ℝ) (γ : ℝ) :\n    ℂ[X] :=\n  ((DissipativeRootTarget.P G Finset.univ b).map Complex.ofRealHom).comp (X ^ 2) +\n    C (Complex.I * (γ : ℂ)) * X *\n      (((DissipativeRootTarget.P G (Finset.univ \\ K) b).map Complex.ofRealHom).comp (X ^ 2))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (K : Finset (Fin n)) (b : Fin n → ℝ) (γ : ℝ),\n    DissipativeRootTarget.ClawFree G → DissipativeRootTarget.EvenHoleFree G →\n    DissipativeRootTarget.Simplicial G K → 0 < γ →\n    (∀ x : ℂ, ¬ ((DissipativeRootTarget.P G Finset.univ b).aeval x = 0 ∧\n      (DissipativeRootTarget.P G (Finset.univ \\ K) b).aeval x = 0)) →\n    ∀ u : ℂ, (DissipativeRootTarget.Pplus G K b γ).eval u = 0 → 0 < u.im\n",
+    "state": "preparing",
+    "target_digest": "fb58165d467fa5ee183a37d5c51933a83be17860c6d1182c8fa6c17e04fb827c"
+  },
+  "target_id": "proposition"
+}
