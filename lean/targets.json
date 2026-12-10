@@ -24,6 +24,30 @@
           "value": "零点的严格虚部符号保证论文耗散构造中对应的单粒子能量满足 $\\operatorname{Im}(1/u)<0$。"
         }
       },
+      "review": {
+        "boundary_cases": "The goal covers zero couplings and multiple roots. The constant term is 1, so u = 0 never triggers the implication. The strict sign excludes other real roots along with the lower half-plane.",
+        "correspondence": {
+          "conclusion": "For each complex u satisfying the plus-polynomial root equality, the imaginary part of u is strictly positive.",
+          "correspondence": "Relabel finite vertex sets as Fin n. The powerset filter and product in P realize Eq. (7), and Pplus implements Eq. (16) by mapping coefficients to ℂ and composing with X².",
+          "definitions": "The signed squared-coupling weights come from Eq. (7), the induced graph and ECF conditions from p. 2, and the simplicial-clique definition from p. 3 near Eq. (9) and Fig. 3.",
+          "hypotheses": "The graph is finite, simple and ECF, K is simplicial, the couplings are real, the rate is positive, and the two independence polynomials share no complex zero, as excluded after Eq. (26).",
+          "reviewer": "site-review-u6Ah61Auj_mzfpyKQ9W_KOlBRnsAV7GjmY2RK58yOjo",
+          "scope": "This is the root-sign expectation under the standing no-common-root exclusion. Footnote [80] separately asks about that exclusion for generic couplings. Paper applications use reciprocal roots and the Liouvillian spectrum.",
+          "source_statement": "arXiv:2603.22163v1, printed and PDF p. 4 after Eq. (17), asks for strictly positive imaginary parts of the roots just defined using the plus sign in Eq. (16)."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the graph predicates and independent-set polynomials directly. The proof candidate separately imports the pinned TrureTuring root-location declaration.",
+        "domains": "Finite simple graphs are represented by SimpleGraph (Fin n). Couplings and dissipation parameters are real. Both the proposed shared zero x and the dissipative root u range over ℂ.",
+        "evidence": {
+          "audit_sha256": "e8cefd4948b469e5aa593006007327e2b65fe42270021ab00c942432e439f561",
+          "owner_pull_request": 1,
+          "proposal_sha256": "150cb68a92151259c25ea7fb0595633dfd57300060b034a4c698d4071a010f2f"
+        },
+        "nonvacuity": "For the one-vertex graph with unit coupling, the full singleton clique and γ = 1, the deletion polynomial is 1 and the plus polynomial 1 − u² + iu has roots (i ± √3)/2.",
+        "preparer": "site-publication-01b3ad0616afdaaa6bc83f9f3344b1843cfb94b4",
+        "reviewer": "site-review-u6Ah61Auj_mzfpyKQ9W_KOlBRnsAV7GjmY2RK58yOjo",
+        "source_sha256": "2252b3eca2f420cb9853943132d8329345deb2ee977c865a213740c168852c40",
+        "target_digest": "fb58165d467fa5ee183a37d5c51933a83be17860c6d1182c8fa6c17e04fb827c"
+      },
       "source": {
         "authors": [
           "Kohei Fukai",
@@ -36,7 +60,7 @@
         "revision": "01b3ad0616afdaaa6bc83f9f3344b1843cfb94b4",
         "sha256": "2252b3eca2f420cb9853943132d8329345deb2ee977c865a213740c168852c40"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb58165d467fa5ee183a37d5c51933a83be17860c6d1182c8fa6c17e04fb827c"
     }
   }

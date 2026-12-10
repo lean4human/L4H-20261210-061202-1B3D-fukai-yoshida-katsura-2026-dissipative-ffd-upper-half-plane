@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The indexing includes n = 0 and permits b j = 0. Even when the actual polynomial degree drops, every actual plus-polynomial root remains in scope.",
+      "clause": "finite-graph-real-couplings",
+      "conclusion": "The root implication is uniform in the graph and all real coupling data satisfying the hypotheses later in the proposition.",
+      "definitions": "Every finite vertex set can be relabelled by Fin n. SimpleGraph supplies symmetric adjacency and excludes loops, as in the paper’s adjacency matrix.",
+      "dependencies": "Relabelling transfers adjacency, independent subsets, the selected clique and the indexed couplings. The target imports Mathlib for this representation.",
+      "hypotheses": "The couplings take values in ℝ with no sign or nonzero restriction. Finite decidability is available for each adjacency relation on Fin n.",
+      "nonvacuity": "A graph with one vertex, unit coupling, its singleton clique and γ = 1 supplies finite real data satisfying the later hypotheses.",
+      "quantifiers": "The outer binders range over every natural n, simple graph on Fin n, clique candidate, real coupling assignment and real rate.",
+      "scope_and_credit": "The finite-graph formulation follows the arbitrary couplings and adjacency convention in Fukai, Yoshida and Katsura, p. 2, Eqs. (4)–(5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set contributes the empty product 1. Consequently P for the empty domain is 1 and every P has value 1 at zero.",
+      "clause": "weighted-independent-set-sum",
+      "conclusion": "P is the real polynomial obtained from Eq. (7) on G[U], and its complex evaluations use the usual real-to-complex coefficient map.",
+      "definitions": "Independence in an induced subgraph agrees with independence in G for S contained in U. Each factor −C(b j²) X gives the term (−X)^|S| times the product of b j².",
+      "dependencies": "The frozen code expands the sum directly with Mathlib powersets, IsIndepSet, finite products and polynomial constants. The fixed upstream P delegates this sum to partition.",
+      "hypotheses": "Defining the sum requires only a finite vertex domain, graph adjacency and real couplings. The ECF and simplicial assumptions enter the root assertion.",
+      "nonvacuity": "With one vertex j and b j = 1 the two eligible configurations give 1 − X. A zero coupling removes the terms containing that vertex.",
+      "quantifiers": "For each U the powerset filter runs through every subset S of U. The inner product runs through every vertex j of that S.",
+      "scope_and_credit": "Fukai, Yoshida and Katsura give the signed weighted sum on p. 3, Eq. (7). Applying it with an induced vertex domain supplies both polynomials used in Eq. (16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with fewer than four vertices satisfy the claw condition automatically. A three-leaf star realizes the forbidden pattern.",
+      "clause": "claw-free",
+      "conclusion": "The predicate excludes exactly an induced K₁,₃, with all three edges incident to its center and no edges among the leaves.",
+      "definitions": "The three leaves are distinct and pairwise nonadjacent, and each is adjacent to v. Looplessness forces each leaf to differ from v.",
+      "dependencies": "SimpleGraph adjacency supplies symmetry and irreflexivity. The explicit incidences and nonincidences give the induced-subgraph test.",
+      "hypotheses": "ClawFree G is an explicit antecedent of the root statement, alongside EvenHoleFree G and the chosen clique condition.",
+      "nonvacuity": "A singleton is claw-free and supports the polynomial 1 − X with unit coupling, so claw exclusion allows nonconstant examples.",
+      "quantifiers": "For every proposed center v and three leaves a, b, c, the implications rule out this four-vertex configuration.",
+      "scope_and_credit": "The predicate matches the characterization in Fig. 1(a) and the ECF discussion on p. 2 of the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length four is covered. Triangles and longer odd holes have no prohibition from this predicate, and chords prevent a cycle from witnessing a hole.",
+      "clause": "even-hole-free",
+      "conclusion": "The target forbids all induced even cycles of length at least four, fulfilling the second half of the ECF condition.",
+      "definitions": "Adjacency holds exactly for consecutive cycle labels in either order, using addition modulo m. This equivalence excludes all chords.",
+      "dependencies": "Even m, injectivity and two directed successor tests express the graph condition using Mathlib and natural-number modular arithmetic.",
+      "hypotheses": "The root assertion keeps even-hole-freeness together with claw-freeness, as the paper asks for general ECF graphs.",
+      "nonvacuity": "The singleton meets the condition because an injective embedding of four or more cyclic labels into it is impossible.",
+      "quantifiers": "The definition tests all even m at least four and all injective maps from the cyclic labels Fin m into the vertices.",
+      "scope_and_credit": "The paper defines even holes in Fig. 1(b) on p. 2 and uses ECF on p. 4. The public TrureTuring declaration retains this hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton’s neighborhood after deletion can be empty and still be a clique. An empty K satisfies the local condition vacuously and is subject to the common-root exclusion.",
+      "clause": "simplicial-clique",
+      "conclusion": "The deletion polynomial and the root assertion both use the same simplicial clique that supplies the closed-neighborhood property.",
+      "definitions": "Inserting j into neighborFinset gives the closed neighborhood Γ[j] in the paper. Finset difference removes exactly the vertices belonging to K.",
+      "dependencies": "Mathlib IsClique, neighborFinset, insert and finite set difference represent the same conditions as the paper uses after Eq. (9).",
+      "hypotheses": "Simplicial G K is an explicit antecedent for each selected K. The quantified statement covers every K satisfying the paper’s condition.",
+      "nonvacuity": "For a singleton graph with K equal to its full vertex set, the closed neighborhood minus K is empty, so the displayed conjunction holds.",
+      "quantifiers": "Each selected finite subset K must itself be a clique, and the neighborhood condition is checked at every vertex j belonging to K.",
+      "scope_and_credit": "The equivalence using closed neighborhoods is stated on p. 3 near Eq. (9) and Fig. 3. The target retains that definition and the clique requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At u = 0 the deletion term vanishes and the full term is 1. The paper identifies γ = 0 with its closed-system limit, outside the positive-rate assertion.",
+      "clause": "deletion-and-plus-polynomial",
+      "conclusion": "The target selects the plus sign in Eq. (16) and multiplies the deletion term by iγu. This is the polynomial used after Eq. (17).",
+      "definitions": "Finset.univ indexes the full graph and Finset.univ minus K indexes the induced deletion. Both real coefficient polynomials are mapped to ℂ and composed with X².",
+      "dependencies": "The construction uses the weighted sum, the full and deleted vertex domains, Complex.ofRealHom, polynomial composition and Complex.I.",
+      "hypotheses": "The definition itself is algebraic for every real γ. The statement assumes 0 < γ, the dissipative regime of the paper’s construction.",
+      "nonvacuity": "For the unit-coupling singleton with K its whole vertex set and γ = 1, the two terms give 1 − u² + iu, a polynomial with complex roots.",
+      "quantifiers": "For every G, K, real b and rate γ, Pplus is a polynomial over ℂ evaluated at the arbitrary complex argument u in the root implication.",
+      "scope_and_credit": "Fukai, Yoshida and Katsura define both signs on p. 4, Eq. (16), and choose the plus roots immediately after Eq. (17).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed-system limit at γ = 0 is outside this antecedent, and there is no positive lower threshold on γ beyond strict positivity.",
+      "clause": "positive-dissipation",
+      "conclusion": "The strictly positive imaginary-part conclusion applies for each such rate and each root of the corresponding plus polynomial.",
+      "definitions": "The γ in 0 < γ is the same dissipation parameter multiplying Complex.I and X in the plus-polynomial coefficient.",
+      "dependencies": "The target uses the ordinary strict order on ℝ and maps γ to ℂ inside Pplus. The sign of its coefficient follows Eq. (16).",
+      "hypotheses": "A strict positive rate is assumed, as in the asserted dissipative regime. Eq. (11) realizes it via a jump operator scaled by √γ.",
+      "nonvacuity": "The rate γ = 1 is admissible, including for the singleton example with the deletion polynomial equal to 1 and both plus roots in scope.",
+      "quantifiers": "The rate γ is quantified over ℝ and the implication restricts the root result to each positive value of that rate.",
+      "scope_and_credit": "The jump-operator convention is on p. 3, Eq. (11), and the p. 5 discussion explicitly identifies the zero-rate closed-system limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tuned four-vertex path in note [80] has a shared root at x = 1 and is therefore outside the premise. At x = 0 both polynomials have value 1.",
+      "clause": "common-complex-zero-exclusion",
+      "conclusion": "The root claim is conditional on the exclusion. The further generic coprimality expectation in note [80] is a separate source question.",
+      "definitions": "A shared zero means that the complex evaluations of the full and clique-deleted real polynomials both vanish. The target encodes the negation of that conjunction.",
+      "dependencies": "Mathlib polynomial aeval supplies the complex evaluation of each real polynomial with the same complex argument. Both evaluation terms derive from Eq. (7).",
+      "hypotheses": "The no-common-root premise implements the standing exclusion after Eq. (26). For the real weights of the paper, its claw-free real-rootedness discussion also places the original roots at positive real x.",
+      "nonvacuity": "For a singleton with its whole vertex set removed, the deletion polynomial is 1, so no complex x can make the required conjunction true.",
+      "quantifiers": "For every complex x separately, the antecedent excludes simultaneous vanishing of the two independence polynomials at that same x.",
+      "scope_and_credit": "The authors state the exclusion after Eq. (26) on p. 7 and give the tuned example and generic expectation in note [80]. TrureTuring retains the exclusion in claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparison excludes both real roots and roots with negative imaginary part. A multiple root satisfies the same implication as any other zero.",
+      "clause": "strict-upper-half-plane",
+      "conclusion": "Every such root has strictly positive imaginary part. The frozen proposition states the affirmative root-sign claim, in the same direction as the paper’s expectation.",
+      "definitions": "The equality is evaluation of the complex plus polynomial at u. The comparison 0 < u.im expresses membership in the open upper half-plane.",
+      "dependencies": "The root predicate uses Pplus.eval and Complex.im within Mathlib. The citation uses TrureTuring result at the pinned commit for the same implication.",
+      "hypotheses": "The implication assumes that u is a root under every preceding graph and polynomial hypothesis. It imposes no additional degree or root-multiplicity condition.",
+      "nonvacuity": "The admissible singleton with unit coupling and γ = 1 has plus roots (i ± √3)/2, so the equality premise can be met.",
+      "quantifiers": "Every complex u is tested after the graph, clique, couplings, positive rate and common-root exclusion have been fixed.",
+      "scope_and_credit": "The expectation appears on p. 4 after Eq. (17). The source states the inverse-energy consequence, while this obligation and the pinned proof conclude the strict root sign.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "150cb68a92151259c25ea7fb0595633dfd57300060b034a4c698d4071a010f2f",
+  "repository": "lean4human/L4H-20261210-061202-1B3D-fukai-yoshida-katsura-2026-dissipative-ffd-upper-half-plane",
+  "reviewer_operation": "site-review-u6Ah61Auj_mzfpyKQ9W_KOlBRnsAV7GjmY2RK58yOjo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the two decoded publication translations and the frozen README and Target against arXiv:2603.22163v1. The anchors cover the finite simple graph and real couplings, both ECF restrictions, the simplicial clique, the independent-set sum with signed squared weights, both induced domains, the positive rate, the plus polynomial, the universal shared-zero exclusion and the strict root implication. Equation (7), the definitions on pp. 2–3, Eqs. (16)–(17) and the standing exclusion after Eq. (26) account for the complete root-sign question. Footnote [80] separately states the generic coprimality expectation.",
+  "source_digest": "2252b3eca2f420cb9853943132d8329345deb2ee977c865a213740c168852c40",
+  "target_id": "proposition"
+}
