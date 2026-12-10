@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061202-1B3D-fukai-yoshida-katsura-2026-dissipative-ffd-upper-half-plane",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph with real vertex couplings $b_j$. For $U\\subseteq V(G)$, define the weighted independence polynomial of the induced subgraph by\n$$\nP_{G[U]}(x)=\\sum_{\\substack{S\\subseteq U\\\\S\\text{ independent in }G}}(-x)^{|S|}\\prod_{j\\in S}b_j^2 .\n$$\nWrite $P_G=P_{G[V(G)]}$ and $G\\setminus K_s=G[V(G)\\setminus K_s]$. For a simplicial clique $K_s$ and a dissipation rate $\\gamma>0$, put\n$$\n\\widetilde P_G^+(u)=P_G(u^2)+i\\gamma u\\,P_{G\\setminus K_s}(u^2).\n$$\nSuppose $G$ is claw-free and even-hole-free and the two polynomials $P_G$ and $P_{G\\setminus K_s}$ have no common complex zero. Must every $u\\in\\mathbb C$ satisfying $\\widetilde P_G^+(u)=0$ lie in the open upper half-plane $\\operatorname{Im}u>0$?",
+          "title": "Fukai–Yoshida–Katsura upper half-plane question for dissipative independence polynomials",
+          "value": "The strict sign for the roots gives $\\operatorname{Im}(1/u)<0$ for the corresponding single-particle energies in the paper’s dissipative construction."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单图，每个顶点 $j$ 的耦合系数 $b_j$ 为实数。对 $U\\subseteq V(G)$，定义诱导子图的带权独立多项式\n$$\nP_{G[U]}(x)=\\sum_{\\substack{S\\subseteq U\\\\S\\text{ 为 }G\\text{ 的独立集}}}(-x)^{|S|}\\prod_{j\\in S}b_j^2 .\n$$\n记 $P_G=P_{G[V(G)]}$、$G\\setminus K_s=G[V(G)\\setminus K_s]$。对单纯团 $K_s$ 和耗散率 $\\gamma>0$，令\n$$\n\\widetilde P_G^+(u)=P_G(u^2)+i\\gamma u\\,P_{G\\setminus K_s}(u^2).\n$$\n若 $G$ 无爪且无偶洞，且 $P_G$ 和 $P_{G\\setminus K_s}$ 没有公共复零点，是否每个满足 $\\widetilde P_G^+(u)=0$ 的 $u\\in\\mathbb C$ 都位于开上半平面 $\\operatorname{Im}u>0$？",
+          "title": "Fukai、Yoshida 与 Katsura 关于耗散独立多项式零点的上半平面问题",
+          "value": "零点的严格虚部符号保证论文耗散构造中对应的单粒子能量满足 $\\operatorname{Im}(1/u)<0$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kohei Fukai",
+          "Hironobu Yoshida",
+          "Hosho Katsura"
+        ],
+        "locator": "Printed and PDF p. 4, the paragraph after Eq. (17) beginning “Both”, with the plus polynomial in Eq. (16).",
+        "path": "README.md",
+        "prior_credit": "Fukai, Yoshida and Katsura stated the strict upper half-plane expectation in arXiv:2603.22163v1. The linked TrureTuring theorem proves it for every finite ECF graph with a simplicial clique, real couplings, positive dissipation and the paper’s standing common-root exclusion.",
+        "revision": "01b3ad0616afdaaa6bc83f9f3344b1843cfb94b4",
+        "sha256": "2252b3eca2f420cb9853943132d8329345deb2ee977c865a213740c168852c40"
+      },
+      "state": "preparing",
+      "target_digest": "fb58165d467fa5ee183a37d5c51933a83be17860c6d1182c8fa6c17e04fb827c"
+    }
+  }
 }
